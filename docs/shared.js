@@ -1,4 +1,10 @@
 const glyphs = {
+  pause: '<path d="M8 5v14m8-14v14" stroke-width="4"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  outward: '<path d="M6 18 18 6M6 6h12v12"/>',
+  bell: '<path d="M4 17h16l-2-3V9a6 6 0 0 0-12 0v5ZM10 20q2 3 4 0M12 2V1"/>',
+  left: '<path d="m15 5-7 7 7 7"/>',
+  right: '<path d="m9 5 7 7-7 7"/>',
   city: '<path d="M2 21h20M4 21V9l6-3v15M10 21V3h8v18M18 12h3v9M7 11v1m0 3v1m7-9v1m0 3v1m0 3v1"/>',
   book: '<path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v15"/>',
   game: '<path d="M7 5h10c3 0 4 3 5 11 .4 4-2 5-5 2l-2-2H9l-2 2c-3 3-5.4 2-5-2C3 8 4 5 7 5Zm-2 6h5m-2.5-2.5v5M15 12h.5m2-3h.5"/>',
@@ -22,12 +28,34 @@ function icon(key) {
 }
 const $ = id => document.getElementById(id);
 const nav = [['index','city','我的世界'], ['study','book','学习资料'], ['games','game','小游戏']];
-const brand = '<a class="brand" href="index.html"><img src="assets/cube.svg" width="35" height="38" alt=""><span>CARVE DREAM</span></a>';
+const brand = '<a class="brand" href="index.html"><img src="assets/server-logo.png" width="44" height="44" alt=""><span>CARVE DREAM</span></a>';
 const repo = 'https://github.com/thegravity2006-ctrl/CARVE-DREAM';
-$('site-header').innerHTML = '<div class="wrap bar">'+ brand + '<nav aria-label="主导航">' +
-  nav.map(([page, symbol, label]) => '<a href="'+page+'.html" '+ (document.body.dataset.page===page ? 'aria-current="page"' : '') + '>'+icon(symbol)+label+'</a>').join('') +
+const chapters=[['notices','重要公示'],['team','团队组织架构'],['history','服务器沿革'],['planning','城市规划'],['messages','玩家留言'],['sports','服运会']];
+const home=document.body.dataset.page==='index';
+const sectionLink=id=>(home?'':'index.html')+'#'+id;
+$('site-header').innerHTML='<div class="wrap bar">'+brand+'<nav aria-label="主导航">'+
+  '<div class="city-nav"><button id="city-toggle" aria-expanded="false" aria-controls="chapters" '+(home?'aria-current="page"':'')+'>我的世界'+icon('down')+'</button>'+
+  '<div id="chapters" hidden><a href="index.html">'+icon('city')+'萤州市首页</a>'+
+  chapters.map(([id,title],i)=>'<a href="'+sectionLink(id)+'"><small>0'+(i+1)+'</small>'+title+'</a>').join('')+'</div></div>'+
+  nav.slice(1).map(([page,,label])=>'<a href="'+page+'.html" '+(document.body.dataset.page===page?'aria-current="page"':'')+'>'+label+'</a>').join('')+
   '</nav><a href="'+repo+'" class="github" aria-label="GitHub 仓库" target="_blank" rel="noopener noreferrer">'+icon('git')+'<span>GitHub</span></a></div>';
-if ($('footer')) $('footer').innerHTML='<div class="wrap"><b>琢光绮梦团队出品</b><span>'+($('footer').dataset.note || 'CARVE DREAM')+'</span></div>';
+const toggle=$('city-toggle'), menu=$('chapters'), cityNav=toggle.parentElement;
+function showMenu(open){
+  toggle.setAttribute('aria-expanded',String(open));
+  menu.hidden=!open;
+}
+toggle.onclick=()=>showMenu(menu.hidden);
+toggle.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();showMenu(true);menu.firstElementChild.focus();}};
+menu.onclick=()=>showMenu(false);
+document.addEventListener('click',e=>{if(!cityNav.contains(e.target)) showMenu(false);});
+document.addEventListener('focusin',e=>{if(!cityNav.contains(e.target)) showMenu(false);});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!menu.hidden){showMenu(false);toggle.focus();}
+});
+const footer=$('footer');
+if(footer)footer.innerHTML='<div class="wrap"><b>琢光绮梦团队出品</b><span>'+(footer.dataset.note||'CARVE DREAM')+'</span>'+
+ '<a href="https://carvedreams.com/" target="_blank" rel="noopener noreferrer">友情链接 · CarveDreams '+icon('outward')+'</a>'+
+ '<p>本站由玩家自建，不是 Minecraft 官方产品，与 Mojang 和 Microsoft 没有关联。</p></div>';
 for (const el of document.querySelectorAll('[data-icon]')) el.innerHTML=icon(el.dataset.icon);
 function localRead(key, fallback) {
   try { return JSON.parse(localStorage.getItem('tg.'+key)) ?? fallback; } catch { return fallback; }

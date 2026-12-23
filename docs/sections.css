@@ -81,3 +81,7 @@
  body:has(dialog[open]),body,html,main,dialog[open],.paper,#content,.eyebrow{overflow:visible!important;color:black!important;position:static!important;height:auto!important;max-height:none!important;width:auto!important;max-width:none!important;border:none!important;padding:0!important;margin:0!important;background:white!important}
  dialog::backdrop{background:white}#content{font-size:11pt;line-height:1.6}
 }
+
+.featured{perspective:630px}
+.featured img{transform:rotateY(14deg) rotateZ(-3deg);box-shadow:-2px 1px #f9f6ea,-5px 2px #98a7b6,-11px 11px 21px #0007}
+.cover{perspective:780px}.art span:not(.gap){background:linear-gradient(150deg,#fff3,transparent 63%,#06132121),var(--tile)}
