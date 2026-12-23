@@ -27,19 +27,20 @@ function icon(key) {
   return '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + glyphs[key] + '</svg>';
 }
 const $ = id => document.getElementById(id);
-const nav = [['index','city','我的世界'], ['study','book','学习资料'], ['games','game','小游戏']];
+const nav = [['index','city','萤州市'], ['sports','flag','琢梦系列赛事'], ['study','book','学习资料'], ['games','game','小游戏']];
 const brand = '<a class="brand" href="index.html"><img src="assets/server-logo.png" width="44" height="44" alt=""><img class="wordmark" src="assets/carve-dream.svg" alt="CARVE DREAM" width="196" height="30"></a>';
 const repo = 'https://github.com/thegravity2006-ctrl/CARVE-DREAM';
-const chapters=[['notices','重要公示'],['team','团队组织架构'],['history','服务器沿革'],['planning','城市规划'],['sports','服运会'],['messages','玩家留言']];
+const chapters=[['notices','重要公示'],['team','团队组织架构'],['history','服务器沿革'],['planning','城市规划'],['messages','玩家留言']];
 const home=document.body.dataset.page==='index';
 const sectionLink=id=>id+'.html';
 if(home&&location.hash){
   const legacy=location.hash.slice(1);
   if(chapters.some(([id])=>id===legacy))location.replace(sectionLink(legacy));
+  if(legacy==='sports')location.replace('sports.html');
   if(legacy==='districts')location.replace('gallery.html');
 }
 $('site-header').innerHTML='<div class="wrap bar">'+brand+'<nav aria-label="主导航">'+
-  '<div class="city-nav"><button id="city-toggle" aria-expanded="false" aria-controls="chapters" '+(home||document.body.dataset.page==='city'?'aria-current="page"':'')+'>我的世界'+icon('down')+'</button>'+
+  '<div class="city-nav"><button id="city-toggle" aria-expanded="false" aria-controls="chapters" '+(home||document.body.dataset.page==='city'?'aria-current="page"':'')+'>萤州市'+icon('down')+'</button>'+
   '<div id="chapters" hidden><a href="index.html">'+icon('city')+'萤州市首页</a>'+
   chapters.map(([id,title],i)=>'<a href="'+sectionLink(id)+'"><small>0'+(i+1)+'</small>'+title+'</a>').join('')+'<a href="gallery.html">'+icon('photos')+'城市图集</a><a href="film.html">'+icon('play')+'观看宣传片</a></div></div>'+
   nav.slice(1).map(([page,,label])=>'<a href="'+page+'.html" '+(document.body.dataset.page===page?'aria-current="page"':'')+'>'+label+'</a>').join('')+
@@ -57,12 +58,10 @@ document.addEventListener('focusin',e=>{if(!cityNav.contains(e.target)) showMenu
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!menu.hidden){showMenu(false);toggle.focus();}
 });
-if($('explore'))$('explore').onclick=e=>{
-  e.stopPropagation();showMenu(true);menu.querySelectorAll('a')[1].focus({preventScroll:true});
-};
 const footer=$('footer');
 if(footer)footer.innerHTML='<div class="wrap"><b>琢光绮梦团队出品</b><span>'+(footer.dataset.note||'CARVE DREAM')+'</span>'+
  '<a href="https://carvedreams.com/" target="_blank" rel="noopener noreferrer">友情链接 · CarveDreams '+icon('outward')+'</a>'+
+ '<a href="https://xiaolan520hi.xyz" target="_blank" rel="noopener noreferrer">蓝水梦尘的个人网站 '+icon('outward')+'</a>'+
  '<p>本站由玩家自建，不是 Minecraft 官方产品，与 Mojang 和 Microsoft 没有关联。</p></div>';
 for (const el of document.querySelectorAll('[data-icon]')) el.innerHTML=icon(el.dataset.icon);
 function localRead(key, fallback) {

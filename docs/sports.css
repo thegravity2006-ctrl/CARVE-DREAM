@@ -1,0 +1,44 @@
+body[data-page="sports"]{--accent:#cbff61;--bg:#081928;--line:#294056;background:var(--bg)}
+.event-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#052640 4%,#062141b8 40%,#061a3618 78%),linear-gradient(0deg,#081928c9,transparent 56%),url(assets/rally.jpg) right 51%/70% auto no-repeat,#052640;padding:calc(var(--head) + clamp(76px,8vw,136px)) 0 clamp(105px,10vw,180px)}
+.competition-kicker,.meet-head p{font:800 .82rem Arial;letter-spacing:.16em;color:var(--accent)}
+.competition-kicker i{display:inline-block;vertical-align:middle;width:58px;height:3px;margin-inline:10px;background:var(--accent)}
+.event-hero h1{font-size:clamp(43px,6.4vw,108px);letter-spacing:-.045em;font-weight:900;font-style:italic;margin:24px 0}
+.next-edition{font-size:clamp(20px,2vw,30px);font-weight:650}
+.next-edition strong{display:inline-block;font-size:.65em;padding:3px 13px;vertical-align:middle;background:var(--accent);color:#062539;margin-left:10px;transform:skew(-7deg)}
+.event-hero .row{margin-top:32px}.event-hero .btn{border-radius:4px}
+.track{position:absolute;bottom:-11%;right:-4%;width:58%;z-index:-1;color:#afff715e}
+.meet-nav{border-block:1px solid #344860;background:#0b2136}
+.meet-nav .wrap{display:flex;gap:clamp(24px,5vw,76px);overflow-x:auto;scrollbar-width:none}
+.meet-nav a{white-space:nowrap;font-weight:650;padding:22px 0}
+.meet-nav a:hover,.editions-list a:hover,.editions-list button:hover{color:white;text-decoration:underline;text-underline-offset:6px}
+.meet{padding-block:clamp(45px,5.4vw,86px);border-bottom:1px solid var(--line)}
+.meet-head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.meet-head h2{margin-top:8px;font-size:clamp(28px,3.1vw,48px)}
+.meet-head>span,.meet-head time,.meet-head label{color:#c2d6e8}
+#rank-edition{font-size:1rem;margin-left:10px;background:#172e43;border:1px solid #62839b;border-radius:6px;color:white;padding:9px 12px}
+.schedule-list,#result{margin-top:28px}
+.schedule-list a{display:grid;grid-template-columns:50px 1fr 1fr 80px 24px;gap:16px;padding:20px 12px;border-top:1px solid var(--line);align-items:center}
+.schedule-list a:hover{background:#112e43}
+.schedule-list small{font:italic 700 1rem Arial;color:var(--accent)}
+.schedule-list span{color:#b4c8da}
+.schedule-list strong{font-size:1.2rem}
+.disciplines,.editions-list{display:grid;gap:14px;margin-top:32px;grid-template-columns:repeat(5,1fr)}
+.disciplines article,.editions-list article{background:linear-gradient(145deg,#173851,#10263c);padding:clamp(18px,1.8vw,28px);border-radius:12px}
+.disciplines svg{width:40px;color:var(--accent);margin-bottom:18px}
+.disciplines h3,.editions-list h3{font-size:1.22rem}
+.disciplines p,.editions-list p{color:#bdd0de;font-size:.94rem;line-height:1.85;margin-top:12px}
+.editions-list{grid-template-columns:repeat(4,1fr)}
+.editions-list b{display:block;font:italic 900 3.8rem/1 Arial;letter-spacing:-.08em;margin-bottom:24px;color:#a3c9e0}
+.editions-list article:last-child{background:linear-gradient(130deg,#065955,#10324c)}
+.editions-list article:last-child b{color:var(--accent)}
+.editions-list button,.editions-list a{display:block;margin-top:22px;color:var(--accent);font-size:.94rem}
+#result table{width:100%;border-collapse:collapse}
+#result caption{text-align:left;margin:10px 0 24px;color:#bfd5e7}
+#result td,#result th{text-align:left;padding:16px 6%;border-bottom:1px solid var(--line)}
+#result th{background:#15344c;color:#c5d7eb;font-size:.9rem}
+#result td b{font:italic 900 1.5rem Arial;color:#d79a70}
+#result tr:first-child td b{color:#ffdc77}#result tr:nth-child(2) td b{color:#c8deee}
+#result td:nth-child(2){font-weight:700;font-size:1.12rem}
+#memories{border:none}.contest{padding-bottom:85px}
+@media(max-width:1040px){.disciplines{grid-template-columns:repeat(3,1fr)}.editions-list{grid-template-columns:1fr 1fr}.event-hero{background-size:cover}}
+@media(max-width:680px){.event-hero{background:linear-gradient(0deg,#071729f5,#04203535),url(assets/rally.jpg) center 47%/cover;padding:calc(var(--head) + 175px) 0 58px}.event-hero .btn{padding:0 16px}.event-hero h1{font-size:clamp(37px,11.2vw,59px);margin:15px 0}.track{width:85%;bottom:-9%}.competition-kicker{font-size:.69rem}.meet-nav .wrap{gap:20px}.meet-nav a{font-size:.9rem;padding:15px 0}.schedule-list a{grid-template-columns:22px 1fr 60px 17px;gap:8px;padding:15px 0}.schedule-list span:nth-child(3){display:none}.schedule-list strong{font-size:1.04rem}.disciplines{grid-template-columns:1fr 1fr}.disciplines article:last-child{grid-column:1/-1}.disciplines,.editions-list{gap:10px}.editions-list article{padding:18px 12px}.editions-list h3,.disciplines h3{font-size:1.06rem}.editions-list p,.disciplines p{font-size:.89rem}.editions-list b{font-size:2.5rem}#result td,#result th{padding:15px 8px}}

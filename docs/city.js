@@ -69,8 +69,8 @@ function select(i){
   schedule();
 }
 function openScene(i){
-  const first=$('podium')?sportsStart:$('routes')?3:0;
-  const last=$('podium')?scenes.length:$('routes')?photosStart:sportsStart;
+  const first=$('podium')?photosStart:$('routes')?3:0;
+  const last=$('podium')?scenes.length:photosStart;
   const count=last-first;
   opened=first+((i-first+count)%count);
   const s=scenes[opened];

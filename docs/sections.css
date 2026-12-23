@@ -85,3 +85,7 @@
 .featured{perspective:630px}
 .featured img{transform:rotateY(14deg) rotateZ(-3deg);box-shadow:-2px 1px #f9f6ea,-5px 2px #98a7b6,-11px 11px 21px #0007}
 .cover{perspective:780px}.art span:not(.gap){background:linear-gradient(150deg,#fff3,transparent 63%,#06132121),var(--tile)}
+
+.arcade{align-items:stretch}
+.game-card{display:flex;flex-direction:column}
+.game-info{flex:1;display:flex;flex-direction:column;justify-content:space-between}

@@ -1,9 +1,9 @@
-# CARVE DREAM
+# 萤州市 Yingzhou City&琢光绮梦 Carve Dream
 
-琢光绮梦团队出品。静态网站可直接打开 `docs/index.html`，无需安装依赖。站内路径均为相对路径。
+GitHub Pages 从 main 分支的 /docs 目录自动发布。网站位于 https://thegravity2006-ctrl.github.io/CARVE-DREAM/ 。
 
-- 从 `main` 分支的 `/docs` 目录发布 GitHub Pages。发布地址为 https://thegravity2006-ctrl.github.io/CARVE-DREAM/ 。
-- 如改用 Cloudflare Pages，选择同一仓库和分支，构建命令留空，输出目录填写 `docs`。
-- `docs/city.js` 中前三张是中央商务区截图的 AI 渲染版，随后六张是实景图，最后六张为摄影比赛作品。图注为描述性标题。网页宣传片保留完整内容和原声音轨，转码为 720p。
-- 在 `docs/materials.js` 中管理学习资料。电子资料放在 `docs/files`。请勿添加密钥或私人资料。收藏和游戏纪录仅存储在访问者自己的浏览器。
-- 在安装 Node.js 20 或更新版本的环境运行 `node --test tests/games.test.cjs` 检查游戏核心逻辑。
+- 首页只展示轮播和板块预览。子页链接由 docs/shared.js 生成。城市图集及规划构想在 docs/city.js 维护。服运会独立放在 docs/sports.html，项目和排名由 docs/sports.js 管理。摄影比赛作品不加滤镜。
+- 五份历史公示仅发布重新排版的网页文字。docs/reader.js 在访客浏览器中按页生成阅读图片，没有上传公示源 PDF 或原页扫描图。公开页面内容仍可被复制或截图。
+- 留言使用公开仓库的 Issue #1。网页仅以纯文本显示最近三条评论，不存储登录凭据。访客需要在 GitHub 登录后发布。
+- 学习资料在 docs/materials.js 中管理。英语作文 PDF 和宣传片是独立的公开资源。个人收藏和游戏成绩仅保存在本地浏览器。
+- 运行 `node --test tests/*.test.cjs` 可检查两个小游戏和站点链接。无需构建步骤或自行维护服务器。
