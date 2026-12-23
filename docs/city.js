@@ -5,9 +5,12 @@ const scenes = [
   { id:'gate', name:'城市之门', lead:'穿过 CARVE DREAM 门楼。', text:'抬头能看到横跨街道的字母标志。沿着门楼下的主干道望去，两旁的高楼与路灯一直排到视线尽头。' },
   { id:'canal', name:'水岸街景', lead:'沿着水面看建筑的倒影。', text:'站在河道中央，白色窗格和深色石墙在两边相对。微风把它们的倒影切成了细碎的色块。' },
   { id:'galaxy', name:'蓝色星群', lead:'一片悬浮在水上的星云。', text:'换到水面附近的视角，一颗蓝色球体被散开的方块包围。深蓝、青色和紫色由疏到密，拼成一整片星云。' },
-  { id:'hall', name:'绿瓦红墙', lead:'藏在林间的传统屋檐。', text:'绿瓦层层向上收拢，朱红的门柱正对石阶。从正面看，建筑左右的树冠刚好衬出屋顶的轮廓。' },
-  { id:'venue', name:'街角展馆', lead:'入夜后，像素剑点亮了广场。', text:'红色外墙前立着两件巨大的工具雕塑，楼梯两侧的灯带把街道和入口连了起来。' },
+  { id:'hall', name:'城市中央公园', lead:'藏在林间的传统屋檐。', text:'绿瓦层层向上收拢，朱红的门柱正对石阶。从正面看，建筑左右的树冠刚好衬出屋顶的轮廓。' },
+  { id:'venue', name:'萤州市政务中心', lead:'入夜后，像素剑点亮了广场。', text:'红色外墙前立着两件巨大的工具雕塑，楼梯两侧的灯带把街道和入口连了起来。' },
   { id:'letters', name:'城市灯牌', lead:'从夜色中读到萤州的名字。', text:'在山坡下回望，浅蓝色的 YINGZHOU CITY 字样沿着山脊伸展开来。' },
+  { id:'tower', name:'星夜高塔', text:'沿着街口向上看，金色灯带顺着高塔的棱角一直伸入夜空。' },
+  { id:'windows', name:'万家灯火', text:'白色方格错落相接，窗内的暖光把一间间屋子勾勒出来。' },
+  { id:'cdr', name:'暮色中的 CDR', text:'夕阳透过玻璃幕墙，照亮了红、黄、蓝三色方块拼成的 CDR 字样。' },
   { id:'photo-1', name:'极光与花树', lead:'树冠里藏着一片暖光。', text:'树冠里藏着一片暖光。' },
   { id:'photo-4', name:'天水之间', lead:'日光在地平线与倒影相遇。', text:'日光在地平线与倒影相遇。' },
   { id:'photo-6', name:'夜樱廊桥', lead:'一座亮着灯的桥，从花树间穿过。', text:'一座亮着灯的桥，从花树间穿过。' },
@@ -21,13 +24,15 @@ scenes.push(
   {id:'awards',name:'摄影大赛',text:'这一次，镜头转向了平时记录风景的玩家。'},
   {id:'seek',name:'躲猫猫',text:'不用再躲了。大家在长街的红毯上集合，拍下这张颁奖合影。'}
 );
+const photosStart=scenes.findIndex(s=>s.id.startsWith('photo-'));
+const sportsStart=scenes.findIndex(s=>s.id==='rally');
 const covers=[scenes[2],scenes[0],scenes[1]];
 const url=s=>'assets/'+s.id+'.jpg';
 const dialog=$('lightbox'),hero=document.querySelector('.hero');
-wireDialog(dialog);
+if(dialog)wireDialog(dialog);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let current=0,opened=0,heroVisible=true,timer,playing=!reduced.matches,cycling=!reduced.matches;
-const photos=covers.map((s,i)=>{
+let current=0,opened=0,heroVisible=!!hero,timer,playing=!reduced.matches,cycling=!reduced.matches;
+const photos=hero?covers.map((s,i)=>{
   const img=i?new Image():$('sky');
   if(i){img.src=url(s);img.alt=s.name;img.className='city-pic';$('sky').after(img);}
   const thumb=document.createElement('button');
@@ -36,8 +41,9 @@ const photos=covers.map((s,i)=>{
   thumb.onclick=()=>select(i);
   $('views').append(thumb);
   return img;
-});
+}):[];
 function autoButton(button,active,label){
+  if(!button)return;
   button.innerHTML=icon(active?'pause':'play');
   button.title=(active?'暂停':'播放')+label;
   button.setAttribute('aria-label',button.title);
@@ -46,8 +52,8 @@ function schedule(){
   clearTimeout(timer);
   autoButton($('auto-hero'),playing,'轮播');
   autoButton($('auto-gallery'),cycling,'图集');
-  if(document.hidden||$('cinema').open||$('notice-reader').open)return;
-  if(dialog.open){
+  if(document.hidden)return;
+  if(dialog?.open){
     if(cycling)timer=setTimeout(()=>openScene(opened+1),5200);
   }else if(heroVisible&&playing)timer=setTimeout(()=>select(current+1),6500);
 }
@@ -63,43 +69,48 @@ function select(i){
   schedule();
 }
 function openScene(i){
-  opened=(i+scenes.length)%scenes.length;
+  const first=$('podium')?sportsStart:$('routes')?3:0;
+  const last=$('podium')?scenes.length:$('routes')?photosStart:sportsStart;
+  const count=last-first;
+  opened=first+((i-first+count)%count);
   const s=scenes[opened];
   $('large').src=url(s);
   $('large').alt=s.name;
-  $('large').className=opened>=3&&opened<9?'graded '+s.id:'';
+  $('large').className=opened>=3&&opened<photosStart?'graded '+s.id:opened>=sportsStart?'festival-light':'';
   $('scene-name').textContent=s.name;
   $('story').textContent=s.text;
-  $('credit').textContent=(opened+1)+' / '+scenes.length+' · '+(opened<3?'游戏截图 · AI 渲染':opened<9?'萤州市 · 网页光影渲染':opened<15?'摄影比赛作品':'乌托邦服运会 · 2024.10.05');
-  if(!dialog.open)dialog.showModal();
+  $('credit').textContent=(opened-first+1)+' / '+count+' · '+(opened<3?'游戏截图 · AI 渲染':opened<photosStart?'萤州市 · 网页光影渲染':opened<sportsStart?'摄影比赛作品':'乌托邦服运会 · 2024.10.05');
+  if(!dialog?.open)dialog.showModal();
   schedule();
 }
 scenes.forEach((s,i)=>{
-  if(i<3)return;
+  if(!dialog||(i<3&&!$('gallery-page')))return;
+  const grid=$(i<photosStart?'places':i<sportsStart?'entries':'podium');
+  if(!grid)return;
   const card=document.createElement('button');
   card.className='place';
-  card.innerHTML='<img class="'+(i<9?'graded '+s.id:'')+'" src="'+url(s)+'" alt="" loading="lazy"><span><b>'+s.name+'</b></span>';
+  card.innerHTML='<img class="'+(i>=3&&i<photosStart?'graded '+s.id:i>=sportsStart?'festival-light':'')+'" src="'+url(s)+'" alt="" loading="lazy"><span><b>'+s.name+'</b></span>';
   card.onclick=()=>openScene(i);
-  $(i<9?'places':i<15?'entries':'podium').append(card);
+  grid.append(card);
 });
-$('auto-hero').onclick=()=>{playing=!playing;schedule();};
-$('auto-gallery').onclick=()=>{cycling=!cycling;schedule();};
-$('gallery').onclick=()=>openScene(scenes.indexOf(covers[current]));
-$('next').onclick=()=>openScene(opened+1);
-$('prev').onclick=()=>openScene(opened-1);
-dialog.addEventListener('close',schedule);
-$('notice-reader').addEventListener('close',schedule);
+if(hero)$('auto-hero').onclick=()=>{playing=!playing;schedule();};
+if(dialog)$('auto-gallery').onclick=()=>{cycling=!cycling;schedule();};
+if($('gallery'))$('gallery').onclick=()=>openScene(0);
+if(dialog)$('next').onclick=()=>openScene(opened+1);
+if(dialog)$('prev').onclick=()=>openScene(opened-1);
+dialog?.addEventListener('close',schedule);
+
 document.addEventListener('visibilitychange',schedule);
 reduced.addEventListener('change',()=>{playing=cycling=!reduced.matches;schedule();});
-select(0);
-if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{heroVisible=e.isIntersecting;schedule();}).observe(hero);
+if(hero)select(0);
+if(hero&&'IntersectionObserver' in window)new IntersectionObserver(([e])=>{heroVisible=e.isIntersecting;schedule();}).observe(hero);
 document.addEventListener('keydown',e=>{
-  if(e.altKey||e.metaKey||e.ctrlKey||e.defaultPrevented||!$('chapters').hidden||$('cinema').open||$('notice-reader').open)return;
+  if(e.altKey||e.metaKey||e.ctrlKey||e.defaultPrevented||!$('chapters').hidden)return;
   const step={ArrowRight:1,ArrowLeft:-1}[e.key];
-  if(step&&dialog.open)openScene(opened+step);
+  if(step&&dialog?.open)openScene(opened+step);
   else if(step&&heroVisible&&(hero.contains(e.target)||e.target===document.body))select(current+step);
 });
-for (const el of [document.querySelector('.hero'),$('large')]){
+for (const el of [hero,$('large')].filter(Boolean)){
   let start;
   el.addEventListener('touchstart',e=>{start=e.touches.length===1 ? e.touches[0]:null},{passive:true});
   el.addEventListener('touchend',e=>{
@@ -109,23 +120,15 @@ for (const el of [document.querySelector('.hero'),$('large')]){
     start=null;
     if(Math.abs(dx)>Math.max(55,Math.abs(dy)*1.5)){
       const step=dx>0?-1:1;
-      dialog.open?openScene(opened+step):select(current+step);
+      dialog?.open?openScene(opened+step):select(current+step);
     }
   },{passive:true});
 }
-const cinema=$('cinema'), movie=$('movie');
-wireDialog(cinema);
-$('film').onclick=()=>{
-  cinema.showModal();schedule();
-  if(!movie.getAttribute('src'))movie.src='files/yingzhou.mp4';
-  movie.play().catch(()=>{ /* 浏览器可能要求再按一次播放键。 */ });
-};
-cinema.addEventListener('close',()=>{ movie.pause();schedule(); });
-
+if($('routes')){
 const plans=[
-  ['城市中轴','从城市之门到中央商务区','规划构想是沿主干道串联门楼、塔楼与广场，给第一次来萤州的玩家一条清晰的步行路线。',[3,5]],
-  ['滨水空间','沿河走到星群下','规划构想是在河岸补齐步道，沿途设置面向水景和蓝色星群的观景点。',[4,5]],
-  ['文化街区','从绿瓦红墙到街角展馆','规划构想是把传统建筑、展馆和山坡上的城市灯牌串成一条夜游路线。',[6,7,8]]
+  ['城市中轴','从城市之门到中央商务区','规划构想是沿主干道串联门楼、塔楼与广场，给第一次来萤州的玩家一条清晰的步行路线。',[3,9,11]],
+  ['滨水空间','沿河走到星群下','规划构想是在河岸补齐步道，沿途设置面向水景和蓝色星群的观景点。',[4,5,10]],
+  ['文化街区','从城市中央公园到萤州市政务中心','规划构想是把城市中央公园、萤州市政务中心和山坡上的城市灯牌串成一条夜游路线。',[6,7,8]]
 ];
 function choosePlan(index){
   const [,name,description,ids]=plans[index];
@@ -139,42 +142,4 @@ plans.forEach(([label],i)=>{
   b.onclick=()=>choosePlan(i);$('routes').append(b);
 });
 choosePlan(0);
-async function getComments(){
-  if($('refresh').disabled)return;
-  $('refresh').disabled=true;
-  const controller=new AbortController();
-  const cancel=setTimeout(()=>controller.abort(),9000);
-  try{
-    const api='https://api.github.com/repos/thegravity2006-ctrl/CARVE-DREAM/issues/1/comments?per_page=30';
-    const read=async address=>{
-      const response=await fetch(address,{signal:controller.signal,cache:'no-store',credentials:'omit'});
-      if(!response.ok)throw Error('unavailable');
-      return response;
-    };
-    let response=await read(api);
-    const last=response.headers.get('link')?.match(/<([^>]+)>; rel="last"/)?.[1];
-    let data=await response.json();
-    if(last&&new URL(last).origin==='https://api.github.com'){
-      const lastPage=await (await read(last)).json();
-      data=lastPage.length<3 ? [...await (await read(api+'&page='+(Number(new URL(last).searchParams.get('page'))-1))).json(),...lastPage] : lastPage;
-    }
-    $('feed').replaceChildren();
-    for(const item of data.slice(-3).reverse()){
-      const box=document.createElement('article'),author=document.createElement('b'),p=document.createElement('p');
-      author.textContent=(item.user?.login||'玩家')+'  ·  '+new Date(item.created_at).toLocaleDateString('zh-CN');
-      const body=String(item.body||'');
-      p.textContent=body.slice(0,230)+(body.length>230?'…':'');
-      box.append(author,p);$('feed').append(box);
-    }
-    if(!data.length)$('feed').textContent='还没有留言，来写下第一条吧。';
-  }catch{
-    $('feed').textContent='暂时无法读取留言，可以前往 GitHub 查看。';
-  }finally{clearTimeout(cancel);$('refresh').disabled=false;}
 }
-$('refresh').onclick=getComments;
-if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(([entry])=>{
-    if(entry.isIntersecting){observer.disconnect();getComments();}
-  },{rootMargin:'260px'});
-  observer.observe($('messages'));
-}else getComments();

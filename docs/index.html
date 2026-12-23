@@ -7,12 +7,10 @@
   <title>萤州市 Yingzhou City · 我的世界 · CARVE DREAM</title>
   <meta name="description" content="琢光绮梦团队出品。探索我的世界萤州市中央商务区，观看城市宣传片，欣赏摄影比赛作品。">
   <link rel="icon" href="assets/server-logo.png">
-  <link rel="stylesheet" href="style.css?v=101">
-  <script defer src="shared.js?v=101"></script>
-  <link rel="stylesheet" href="city.css?v=101">
-  <script defer src="city.js?v=101"></script>
-  <script defer src="notices.js?v=101"></script>
-  <script defer src="reader.js?v=101"></script>
+  <link rel="stylesheet" href="style.css?v=102">
+  <script defer src="shared.js?v=102"></script>
+  <link rel="stylesheet" href="city.css?v=102">
+  <script defer src="city.js?v=102"></script>
 </head>
 <body data-page="index" id="top">
   <header id="site-header"></header>
@@ -24,94 +22,15 @@
           <p class="eyebrow"><span></span>琢光绮梦团队出品</p>
           <h1 id="hero-title">萤州市 <span lang="en">Yingzhou City</span></h1>
           <p class="tagline">在《我的世界》里，一起建一座城。</p>
-          <div class="row">
-            <button id="film" class="btn primary"><span data-icon="play"></span>观看宣传片</button>
-            <button class="btn ghost" id="gallery"><span data-icon="photos"></span>城市图集</button>
-          </div>
+          <div class="row"><button id="explore" class="btn primary" aria-controls="chapters">探索萤州 <span data-icon="down"></span></button></div>
         </div>
         <div class="scene-bar">
           <div class="location"><span data-icon="pin"></span><strong id="where">极光之夜</strong><span id="slide-no">01 / 03</span></div>
-          <a class="discover" href="#notices" aria-label="向下探索"><span data-icon="down"></span></a>
           <div class="row picker"><div class="thumbnails" role="group" aria-label="切换城市景色" id="views"></div><button id="auto-hero" class="icon-btn" aria-label="暂停轮播"></button></div>
         </div>
       </div>
     </section>
-    <section class="wrap chapter" id="notices" aria-labelledby="notices-title">
-      <div class="chapter-title"><p>01 <i></i> NOTICES</p><h2 id="notices-title">重要公示</h2></div>
-      <div class="bulletins" id="bulletins"></div>
-    </section>
-    <section class="wrap chapter" id="team" aria-labelledby="team-title">
-      <div class="chapter-title"><p>02 <i></i> OUR TEAM</p><h2 id="team-title">团队组织架构</h2></div>
-      <div class="members">
-        <article><img src="assets/yunxi.jpg" width="640" height="640" alt="云兮的虚拟形象" loading="lazy"><h3>云兮</h3><p>技术部负责人</p></article>
-        <article><img src="assets/gravity.jpg" width="640" height="640" alt="TheGravity的虚拟形象" loading="lazy"><h3>TheGravity</h3><p>建筑规划部负责人</p></article>
-        <article><img src="assets/xiaolan.jpg" width="640" height="640" alt="小蓝的虚拟形象" loading="lazy"><h3>小蓝</h3><p>综合办公室负责人</p></article>
-        <article><img src="assets/dumuqiao.jpg" width="640" height="640" alt="独木桥的虚拟形象" loading="lazy"><h3>独木桥</h3><p>后勤保障部负责人</p></article>
-      </div>
-    </section>
-    <section class="wrap chapter" id="history" aria-labelledby="history-title">
-      <div class="chapter-title"><p>03 <i></i> SERVER HISTORY</p><h2 id="history-title">服务器沿革</h2></div>
-      <div class="archive"><div><h3>沿革资料待补充</h3><p>先翻开《CARVE DREAM 编年史》，读一读大家在 2024 年留下的故事。</p></div><button type="button" class="btn ghost" id="read-history">阅读编年史 <span data-icon="right"></span></button></div>
-    </section>
-    <section class="wrap chapter" id="planning" aria-labelledby="planning-title">
-      <div class="chapter-title"><p>04 <i></i> CITY PLANNING</p><h2 id="planning-title">城市规划</h2></div>
-      <div class="ideas">
-        <div class="routes" id="routes" role="group" aria-label="切换规划构想"></div>
-        <div><h3 id="plan-name"></h3><p id="plan-text"></p></div>
-      </div>
-      <div class="city-grid" id="places"></div>
-    </section>
-    <section class="wrap chapter" id="messages" aria-labelledby="messages-title">
-      <div class="chapter-title"><p>05 <i></i> GUESTBOOK</p><h2 id="messages-title">玩家留言</h2></div>
-      <div class="guest">
-        <div><h3>你想在萤州建什么？</h3><p>登录 GitHub 后在留言板发表评论，留言会公开显示在这里。</p><a class="btn primary" target="_blank" rel="noopener noreferrer" href="https://github.com/thegravity2006-ctrl/CARVE-DREAM/issues/1#issuecomment-new"><span data-icon="git"></span>去留言<span data-icon="outward"></span></a></div>
-        <div class="comments">
-          <div class="comment-head"><h3>最新留言</h3><button id="refresh"><span data-icon="rotate"></span>刷新</button></div>
-          <div id="feed" aria-live="polite">正在读取公开留言…</div>
-          <a class="all-messages" href="https://github.com/thegravity2006-ctrl/CARVE-DREAM/issues/1" target="_blank" rel="noopener noreferrer">查看全部留言 <span data-icon="outward"></span></a>
-        </div>
-      </div>
-    </section>
-    <section class="wrap chapter" id="sports" aria-labelledby="sports-title">
-      <div class="chapter-title"><p>06 <i></i> SERVER GAMES</p><h2 id="sports-title">服运会</h2></div>
-      <div class="festival"><h3>乌托邦服务器 · 拾光系列赛</h3><time datetime="2024-10-05">2024.10.05</time></div>
-      <p class="intro">赛道上的较量、镜头里的风景、街巷中的躲藏，最后都定格在同一条挂满灯笼的长街。</p>
-      <div class="city-grid" id="podium"></div>
-    </section>
-    <section class="wrap districts contest" aria-labelledby="contest-title">
-      <div class="section-line"><h2 id="contest-title">摄影比赛作品</h2><span>PHOTO GALLERY</span></div>
-      <div class="city-grid" id="entries"></div>
-    </section>
-    <dialog id="notice-reader" aria-labelledby="notice-title">
-      <div class="notice-head">
-        <div><small id="notice-type"></small><h2 id="notice-title"></h2></div>
-        <button class="icon-btn close" aria-label="关闭公示"><span data-icon="close"></span></button>
-      </div>
-      <div class="notice-tools">
-        <div><button id="as-text" aria-pressed="true">文字版</button><button id="as-page" aria-pressed="false">图文版</button></div>
-        <div><button id="page-back" aria-label="上一页"><span data-icon="left"></span></button><select id="page-num" aria-label="选择页码"></select><button id="page-next" aria-label="下一页"><span data-icon="right"></span></button></div>
-      </div>
-      <article tabindex="0" id="notice-body"></article>
-    </dialog>
-    <dialog id="cinema" aria-labelledby="film-title">
-      <div class="film-box">
-        <button class="icon-btn close" aria-label="关闭宣传片"><span data-icon="close"></span></button>
-        <h2 id="film-title">琢光绮梦 · 宣传片</h2>
-        <video id="movie" playsinline controls preload="none" poster="assets/gate.jpg" aria-label="琢光绮梦团队宣传片"></video>
-        <p>琢光绮梦团队出品 · 01:09 <a href="files/yingzhou.mp4" download="琢光绮梦宣传片.mp4">下载视频</a></p>
-      </div>
-    </dialog>
-    <dialog id="lightbox" aria-labelledby="scene-name">
-      <div class="light-shell">
-        <button class="icon-btn close" aria-label="关闭图集"><span data-icon="close"></span></button>
-        <img id="large" decoding="async" alt="">
-        <div class="scene-foot"><h2 id="scene-name"></h2><div class="row small">
-          <button class="btn soft" id="prev" aria-label="上一张"><span data-icon="left"></span></button><button class="btn soft" id="auto-gallery" aria-label="暂停图集"></button><button class="btn soft" id="next" aria-label="下一张"><span data-icon="right"></span></button>
-        </div></div>
-        <p id="story"></p><small id="credit"></small>
-      </div>
-    </dialog>
   </main>
-  <footer id="footer" data-note="CARVE DREAM · 1.0.1"></footer>
+  <footer id="footer" data-note="CARVE DREAM · 1.0.2"></footer>
 </body>
 </html>

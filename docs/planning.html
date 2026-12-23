@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081e26">
+  <title>城市规划 · 萤州市 · CARVE DREAM</title>
+  <meta name="description" content="琢光绮梦团队出品 · 萤州市 · 城市规划">
+  <link rel="icon" href="assets/server-logo.png">
+  <link rel="stylesheet" href="style.css?v=102">
+  <script defer src="shared.js?v=102"></script>
+  <link rel="stylesheet" href="city.css?v=102">
+  <script defer src="city.js?v=102"></script>
+</head>
+<body data-page="city" id="top">
+  <header id="site-header"></header>
+  <main>
+    <section class="wrap chapter" id="planning" aria-labelledby="planning-title">
+      <div class="chapter-title"><p>04 <i></i> CITY PLANNING</p><h1 id="planning-title">城市规划</h1></div>
+      <div class="ideas">
+        <div class="routes" id="routes" role="group" aria-label="切换规划构想"></div>
+        <div><h3 id="plan-name"></h3><p id="plan-text"></p></div>
+      </div>
+      <div class="city-grid" id="places"></div>
+    </section>
+    <dialog id="lightbox" aria-labelledby="scene-name">
+      <div class="light-shell">
+        <button class="icon-btn close" aria-label="关闭图集"><span data-icon="close"></span></button>
+        <img id="large" decoding="async" alt="">
+        <div class="scene-foot"><h2 id="scene-name"></h2><div class="row small">
+          <button class="btn soft" id="prev" aria-label="上一张"><span data-icon="left"></span></button><button class="btn soft" id="auto-gallery" aria-label="暂停图集"></button><button class="btn soft" id="next" aria-label="下一张"><span data-icon="right"></span></button>
+        </div></div>
+        <p id="story"></p><small id="credit"></small>
+      </div>
+    </dialog>
+  </main>
+  <footer id="footer" data-note="CARVE DREAM · 1.0.2"></footer>
+</body>
+</html>

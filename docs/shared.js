@@ -28,15 +28,20 @@ function icon(key) {
 }
 const $ = id => document.getElementById(id);
 const nav = [['index','city','我的世界'], ['study','book','学习资料'], ['games','game','小游戏']];
-const brand = '<a class="brand" href="index.html"><img src="assets/server-logo.png" width="44" height="44" alt=""><span>CARVE DREAM</span></a>';
+const brand = '<a class="brand" href="index.html"><img src="assets/server-logo.png" width="44" height="44" alt=""><img class="wordmark" src="assets/carve-dream.svg" alt="CARVE DREAM" width="196" height="30"></a>';
 const repo = 'https://github.com/thegravity2006-ctrl/CARVE-DREAM';
-const chapters=[['notices','重要公示'],['team','团队组织架构'],['history','服务器沿革'],['planning','城市规划'],['messages','玩家留言'],['sports','服运会']];
+const chapters=[['notices','重要公示'],['team','团队组织架构'],['history','服务器沿革'],['planning','城市规划'],['sports','服运会'],['messages','玩家留言']];
 const home=document.body.dataset.page==='index';
-const sectionLink=id=>(home?'':'index.html')+'#'+id;
+const sectionLink=id=>id+'.html';
+if(home&&location.hash){
+  const legacy=location.hash.slice(1);
+  if(chapters.some(([id])=>id===legacy))location.replace(sectionLink(legacy));
+  if(legacy==='districts')location.replace('gallery.html');
+}
 $('site-header').innerHTML='<div class="wrap bar">'+brand+'<nav aria-label="主导航">'+
-  '<div class="city-nav"><button id="city-toggle" aria-expanded="false" aria-controls="chapters" '+(home?'aria-current="page"':'')+'>我的世界'+icon('down')+'</button>'+
+  '<div class="city-nav"><button id="city-toggle" aria-expanded="false" aria-controls="chapters" '+(home||document.body.dataset.page==='city'?'aria-current="page"':'')+'>我的世界'+icon('down')+'</button>'+
   '<div id="chapters" hidden><a href="index.html">'+icon('city')+'萤州市首页</a>'+
-  chapters.map(([id,title],i)=>'<a href="'+sectionLink(id)+'"><small>0'+(i+1)+'</small>'+title+'</a>').join('')+'</div></div>'+
+  chapters.map(([id,title],i)=>'<a href="'+sectionLink(id)+'"><small>0'+(i+1)+'</small>'+title+'</a>').join('')+'<a href="gallery.html">'+icon('photos')+'城市图集</a><a href="film.html">'+icon('play')+'观看宣传片</a></div></div>'+
   nav.slice(1).map(([page,,label])=>'<a href="'+page+'.html" '+(document.body.dataset.page===page?'aria-current="page"':'')+'>'+label+'</a>').join('')+
   '</nav><a href="'+repo+'" class="github" aria-label="GitHub 仓库" target="_blank" rel="noopener noreferrer">'+icon('git')+'<span>GitHub</span></a></div>';
 const toggle=$('city-toggle'), menu=$('chapters'), cityNav=toggle.parentElement;
@@ -52,6 +57,9 @@ document.addEventListener('focusin',e=>{if(!cityNav.contains(e.target)) showMenu
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!menu.hidden){showMenu(false);toggle.focus();}
 });
+if($('explore'))$('explore').onclick=e=>{
+  e.stopPropagation();showMenu(true);menu.querySelectorAll('a')[1].focus({preventScroll:true});
+};
 const footer=$('footer');
 if(footer)footer.innerHTML='<div class="wrap"><b>琢光绮梦团队出品</b><span>'+(footer.dataset.note||'CARVE DREAM')+'</span>'+
  '<a href="https://carvedreams.com/" target="_blank" rel="noopener noreferrer">友情链接 · CarveDreams '+icon('outward')+'</a>'+

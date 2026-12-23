@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 519 80" role="img" aria-label="CARVE DREAM">
+  <defs>
+    <linearGradient id="mint" x2="0" y2="1"><stop stop-color="#f0fffc"/><stop offset="1" stop-color="#8de9d4"/></linearGradient>
+    <path id="C" d="M43 5L40 20C37 5 21 2 14 17C5 37 18 51 32 43L42 34L38 47C28 52 12 54 5 43C-5 29 4 7 20 3Q31-1 43 5Z"/>
+    <path id="A" d="M-3 50L3 46L28 0L42 46L47 50H26L31 46L28 35H13L8 46L13 50Z M16 30H27L23 16Z"/>
+    <path id="R" d="M0 3H23Q44 3 41 17Q40 26 28 29L37 42Q42 49 50 53Q37 54 30 48L18 31H15L13 46L18 50H-2L3 46L8 7ZM15 26H20Q30 26 31 16Q32 7 23 7H18Z"/>
+    <path id="V" d="M0 3H22L17 7L23 35L39 7L35 3H51L45 8L19 52L6 8Z"/>
+    <path id="E" d="M0 3H41L38 16L34 8H18L16 23H28L34 17L31 34L27 28H15L13 45H30L40 35L35 50H-2L3 46L8 7Z"/>
+    <path id="D" d="M0 3H21C38 3 47 12 45 27S31 50 17 50H-2L3 46L8 7ZM18 8L13 45H18C28 45 33 37 35 26C37 14 32 8 22 8Z"/>
+    <path id="M" d="M0 3H16L27 35L47 3H60L54 8L50 45L55 50H34L40 45L43 18L22 52L11 18L7 45L12 50H-4L2 45L7 8Z"/>
+  </defs>
+  <g transform="translate(10 9) skewX(-4)" fill-rule="evenodd">
+    <g fill="#fffdf6"><use href="#C" x="0"/><use href="#A" x="43"/><use href="#R" x="94"/><use href="#V" x="141"/><use href="#E" x="191"/></g>
+    <g fill="url(#mint)"><use href="#D" x="257"/><use href="#R" x="308"/><use href="#E" x="357"/><use href="#A" x="399"/><use href="#M" x="449"/></g>
+    <path fill="#a4efdc" d="M242 16Q242 25 248 27Q242 29 241 38Q240 29 235 27Q241 25 242 16Z"/>
+    <path fill="#96e6d2" d="M24 60Q100 48 218 61Q104 53 24 65ZM275 61Q393 48 496 60Q392 54 275 64Z"/>
+  </g>
+</svg>

@@ -58,7 +58,7 @@
     $('notice-type').textContent=doc.category+'　/　'+doc.date;
     $('notice-title').textContent=doc.title;
     $('page-num').replaceChildren(...doc.pages.map((_,i)=>new Option((i+1)+' / '+doc.pages.length,i)));
-    display(0);reader.showModal();schedule();
+    display(0);reader.showModal();
   }
   $('page-num').onchange=e=>display(Number(e.target.value));
   $('page-back').onclick=()=>display(page-1);
@@ -69,10 +69,10 @@
     if(e.target.tagName==='SELECT')return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();display(page+(e.key==='ArrowLeft'?-1:1));}
   });
-  for(const doc of notices){
+  if($('bulletins'))for(const doc of notices){
     const btn=document.createElement('button');btn.className='notice-row';
     btn.innerHTML='<span>'+doc.category+'</span><strong>'+doc.title+'</strong><time>'+doc.date+'</time>'+icon('right');
     btn.onclick=()=>show(doc);$('bulletins').append(btn);
   }
-  $('read-history').onclick=()=>show(notices.find(n=>n.id==='chronicle'));
+  if($('read-history'))$('read-history').onclick=()=>show(notices.find(n=>n.id==='chronicle'));
 })();
