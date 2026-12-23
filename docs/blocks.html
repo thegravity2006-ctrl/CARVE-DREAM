@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#091321">
+  <title>俄罗斯方块 · CARVE DREAM</title>
+  <meta name="description" content="带落点提示、暂停、触屏控制与本机最高分的俄罗斯方块。">
+  <link rel="icon" href="assets/cube.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="play.css">
+  <script defer src="shared.js"></script>
+  <script defer src="blocks-core.js"></script>
+  <script defer src="blocks.js"></script>
+</head>
+<body data-page="games" class="playing">
+  <header id="site-header"></header>
+  <main>
+    <section class="playbox blocks">
+      <div class="playhead"><h1>俄罗斯方块</h1><a class="btn soft" href="games.html">游戏大厅</a></div>
+      <div class="playgrid">
+        <div class="well">
+          <canvas id="gameCanvas" width="300" height="600" aria-label="俄罗斯方块棋盘"></canvas>
+          <div class="veil" id="veil"><b id="state">准备就绪</b><span id="result"></span><button class="btn primary" id="action">开始游戏</button></div>
+        </div>
+        <aside class="side">
+          <div class="upnext"><span>下一个</span><canvas id="nextCanvas" width="120" height="120" aria-label="下一个方块"></canvas></div>
+          <div>得分<b id="scoreDisplay">0</b></div>
+          <div>最高分<b id="record">0</b></div>
+          <div>等级<b id="levelDisplay">1</b></div>
+          <div>消除行数<b id="linesDisplay">0</b></div>
+          <button class="btn soft" id="pauseBtn" disabled>暂停</button>
+          <button class="btn soft" id="restartBtn" disabled>重新开始</button>
+        </aside>
+      </div>
+      <div class="pad" aria-label="游戏控制">
+        <button data-move="left">左移</button><button data-move="right">右移</button><button data-move="rotate">旋转</button><button data-move="down">下移</button><button data-move="slam">直落</button>
+      </div>
+      <p class="tips">方向键移动和旋转，空格直落，P 暂停或继续。虚线表示落点。</p>
+    </section>
+  </main>
+  
+</body>
+</html>

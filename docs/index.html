@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#091321">
+  <title>萤州市 Yingzhou City · 我的世界 · CARVE DREAM</title>
+  <meta name="description" content="琢光绮梦团队出品。探索我的世界萤州市中央商务区，观看城市宣传片，欣赏摄影比赛作品。">
+  <link rel="icon" href="assets/cube.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="shared.js"></script>
+  <script defer src="city.js"></script>
+</head>
+<body data-page="index" >
+  <header id="site-header"></header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="city-pic visible" id="sky" alt="萤州市中央商务区三座玻璃高楼与林荫大道" src="assets/cbd.jpg" fetchpriority="high">
+      <div class="wrap hero-wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span data-icon="cube"></span> MINECRAFT</p>
+          <h1 id="hero-title">萤州市 <span lang="en">Yingzhou City</span></h1>
+          <p class="tagline">我们在《我的世界》里，一起建了一座城。</p>
+          <div class="row">
+            <button type="button" id="film" class="btn primary"><span data-icon="play"></span>观看宣传片</button>
+            <button class="btn ghost" id="gallery"><span data-icon="photos"></span>城市图集</button>
+          </div>
+        </div>
+        <div class="scene-bar">
+          <div class="location" aria-live="polite"><span data-icon="pin"></span><strong id="where">中央商务区</strong><span class="location-note">琢光绮梦团队出品</span></div>
+          <div class="thumbnails" role="group" aria-label="切换城市景色" id="views"></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap districts" id="districts" aria-labelledby="guide-title">
+      <div class="section-line"><h2 id="guide-title">城市导览</h2><span>EXPLORE YINGZHOU</span></div>
+      <div class="city-grid" id="places"></div>
+    </section>
+    <section class="wrap districts contest" aria-labelledby="contest-title">
+      <div class="section-line"><h2 id="contest-title">摄影比赛作品</h2><span>PHOTO GALLERY</span></div>
+      <div class="city-grid" id="entries"></div>
+    </section>
+    <dialog id="cinema" aria-labelledby="film-title">
+      <div class="film-box">
+        <button class="icon-btn close" aria-label="关闭宣传片"><span data-icon="close"></span></button>
+        <h2 id="film-title">琢光绮梦 · 宣传片</h2>
+        <video id="movie" playsinline controls preload="none" poster="assets/gate.jpg" aria-label="琢光绮梦团队宣传片"></video>
+        <p>琢光绮梦团队出品 · 01:09 <a href="files/yingzhou.mp4" download="琢光绮梦宣传片.mp4">下载视频</a></p>
+      </div>
+    </dialog>
+    <dialog id="lightbox" aria-labelledby="scene-name">
+      <div class="light-shell">
+        <button class="icon-btn close" aria-label="关闭图集"><span data-icon="close"></span></button>
+        <img id="large" alt="">
+        <div class="scene-foot"><h2 id="scene-name"></h2><div class="row small">
+          <button class="btn soft" id="prev">上一张</button><button class="btn soft" id="next">下一张</button>
+        </div></div>
+        <p id="story"></p><small id="credit"></small>
+      </div>
+    </dialog>
+  </main>
+  <footer id="footer" data-note="《我的世界》非官方作品 · 封面为游戏截图的 AI 渲染版"></footer>
+</body>
+</html>

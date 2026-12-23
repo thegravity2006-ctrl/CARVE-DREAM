@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#091321">
+  <title>小游戏 · CARVE DREAM</title>
+  <meta name="description" content="在浏览器里玩扫雷和俄罗斯方块。支持触屏与键盘，无需安装。">
+  <link rel="icon" href="assets/cube.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sections.css">
+  <script defer src="shared.js"></script>
+  <script defer src="arcade.js"></script>
+</head>
+<body data-page="games" >
+  <header id="site-header"></header>
+  <main>
+    <section class="subhead" style="--image:url('assets/aurora.jpg')">
+      <div class="wrap">
+        <p class="eyebrow"><span data-icon="game"></span> ARCADE</p>
+        <h1>小游戏</h1>
+        <p>休息一下，来一局。手机和电脑都能玩。</p>
+      </div>
+    </section>
+    <section class="wrap arcade" aria-label="选择游戏">
+      <a class="game-card" href="mines.html">
+        <div class="cover mine-cover" aria-hidden="true"><div class="art" id="mine-art"></div></div>
+        <div class="game-info">
+          <div><h2>扫雷</h2><p>从数字推理雷区，标出藏在角落的地雷。</p></div>
+          <div class="game-bottom"><span id="mine-record">三档难度</span><span class="btn primary"><span data-icon="play"></span>开始游戏</span></div>
+        </div>
+      </a>
+      <a class="game-card" href="blocks.html">
+        <div class="cover block-cover" aria-hidden="true"><div class="art" id="block-art"></div></div>
+        <div class="game-info">
+          <div><h2>俄罗斯方块</h2><p>移动、旋转、落下。一次能消除几行？</p></div>
+          <div class="game-bottom"><span id="block-record">经典消行</span><span class="btn primary"><span data-icon="play"></span>开始游戏</span></div>
+        </div>
+      </a>
+    </section>
+  </main>
+  <footer id="footer" data-note="游戏纪录保存在当前浏览器中"></footer>
+</body>
+</html>

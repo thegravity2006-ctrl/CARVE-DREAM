@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#091321">
+  <title>学习资料 · CARVE DREAM</title>
+  <meta name="description" content="英语、数学、政治和复习规划的原创练习与模板，可预览、收藏和下载。">
+  <link rel="icon" href="assets/cube.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sections.css">
+  <script defer src="shared.js"></script>
+  <script defer src="materials.js"></script>
+  <script defer src="study.js"></script>
+</head>
+<body data-page="study" >
+  <header id="site-header"></header>
+  <main>
+    <section class="subhead" style="--image:url('assets/sunset.jpg')">
+      <div class="wrap">
+        <p class="eyebrow"><span data-icon="book"></span> STUDY ROOM</p>
+        <h1>学习资料</h1>
+        <p>把一段通勤时间，留给一道题和一次复盘。</p>
+      </div>
+    </section>
+    <section class="wrap library" aria-label="资料库">
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="按科目筛选"></div>
+        <label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="搜索资料" aria-label="搜索资料"></label>
+      </div>
+      <p class="count" id="count" role="status"></p>
+      <div id="resources"></div>
+      <div id="empty" hidden><p>没有符合条件的资料</p><button id="clear" class="btn soft">查看全部资料</button></div>
+    </section>
+    <dialog id="reader" aria-labelledby="reading-title">
+      <article class="paper">
+        <button class="icon-btn close" aria-label="关闭预览"><span data-icon="close"></span></button>
+        <p id="subject" class="eyebrow"></p>
+        <h2 id="reading-title"></h2>
+        <div id="content"></div>
+        <div class="row"><button class="btn primary" id="download">下载 TXT</button><button class="btn soft" id="print">打印 / 存为 PDF</button></div>
+      </article>
+    </dialog>
+  </main>
+  <footer id="footer" data-note="资料仅供备考学习使用"></footer>
+</body>
+</html>
