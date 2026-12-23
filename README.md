@@ -1,3 +1,2 @@
 # CARVE-DREAM
-MY WEBSITE
-欢迎大家来到CARVE-DREAM的官网！
+欢迎大家来到CARVE-DREAM官网！
