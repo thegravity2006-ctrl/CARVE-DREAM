@@ -7,12 +7,15 @@
   <title>萤州市 Yingzhou City&amp;琢光绮梦 Carve Dream</title>
   <meta property="og:site_name" content="萤州市 Yingzhou City&amp;琢光绮梦 Carve Dream">
   <meta property="og:image" content="https://thegravity2006-ctrl.github.io/CARVE-DREAM/assets/aurora.jpg">
-  <meta name="description" content="琢光绮梦团队出品。探索我的世界萤州市中央商务区，观看城市宣传片，了解琢梦系列赛事。">
+  <meta name="description" content="琢光绮梦团队出品。探索我的世界萤州市中央商务区，阅读萤州日报，观看城市宣传片，了解琢梦系列赛事。">
   <link rel="icon" href="assets/server-logo.png">
   <link rel="stylesheet" href="style.css?v=103">
-  <script defer src="shared.js?v=103"></script>
+  <script defer src="shared.js?v=105"></script>
   <link rel="stylesheet" href="city.css?v=103">
   <script defer src="city.js?v=103"></script>
+  <link rel="stylesheet" href="news.css?v=105">
+  <script defer src="news-data.js?v=105"></script>
+  <script defer src="news.js?v=105"></script>
 </head>
 <body data-page="index" id="top">
   <header id="site-header"></header>
@@ -34,30 +37,39 @@
     </section>
     <section class="wrap guide" id="discover" aria-labelledby="guide-title">
       <div class="chapter-title"><p>CARVE DREAM <i></i> EXPLORE</p><h2 id="guide-title">探索萤州</h2></div>
+      <a class="daily-preview" href="news.html" aria-labelledby="daily-label daily-name daily-headline">
+        <img src="assets/cbd.jpg" alt="" loading="lazy">
+        <div class="daily-copy">
+          <span class="daily-kicker" id="daily-label">01 <i></i> YINGZHOU DAILY</span>
+          <h3 id="daily-name">萤州日报</h3>
+          <p id="daily-headline">萤州市新闻与动态</p>
+        </div>
+        <span class="daily-arrow" data-icon="outward"></span>
+      </a>
       <div class="preview-grid">
         <a class="preview-card" href="notices.html">
           <div class="preview-image"><img class="graded cdr" src="assets/cdr.jpg" loading="lazy" alt=""></div>
-          <div class="preview-label"><small>01</small><h3>重要公示</h3><span data-icon="outward"></span></div>
+          <div class="preview-label"><small>02</small><h3>重要公示</h3><span data-icon="outward"></span></div>
           <p>琢光绮梦 2025 年度改革提议（草案）</p>
         </a>
         <a class="preview-card" href="team.html">
           <div class="preview-image faces"><img src="assets/yunxi.jpg" loading="lazy" alt=""><img src="assets/gravity.jpg" loading="lazy" alt=""><img src="assets/xiaolan.jpg" loading="lazy" alt=""><img src="assets/dumuqiao.jpg" loading="lazy" alt=""></div>
-          <div class="preview-label"><small>02</small><h3>团队组织架构</h3><span data-icon="outward"></span></div>
+          <div class="preview-label"><small>03</small><h3>团队组织架构</h3><span data-icon="outward"></span></div>
           <p>认识支撑萤州建设的四个部门。</p>
         </a>
         <a class="preview-card" href="history.html">
           <div class="preview-image"><img class="" src="assets/sunset.jpg" loading="lazy" alt=""></div>
-          <div class="preview-label"><small>03</small><h3>服务器沿革</h3><span data-icon="outward"></span></div>
+          <div class="preview-label"><small>04</small><h3>服务器沿革</h3><span data-icon="outward"></span></div>
           <p>翻开 2024 年编年史，读一读开服的故事。</p>
         </a>
         <a class="preview-card" href="planning.html">
           <div class="preview-image"><img class="graded hall" src="assets/hall.jpg" loading="lazy" alt=""></div>
-          <div class="preview-label"><small>04</small><h3>城市规划</h3><span data-icon="outward"></span></div>
+          <div class="preview-label"><small>05</small><h3>城市规划</h3><span data-icon="outward"></span></div>
           <p>从城市中央公园走到萤州市政务中心。</p>
         </a>
         <a class="preview-card" href="messages.html">
           <div class="preview-image"><img class="graded windows" src="assets/windows.jpg" loading="lazy" alt=""></div>
-          <div class="preview-label"><small>05</small><h3>玩家留言</h3><span data-icon="outward"></span></div>
+          <div class="preview-label"><small>06</small><h3>玩家留言</h3><span data-icon="outward"></span></div>
           <p>你希望萤州的下一条街通向哪里？</p>
         </a>
         <a class="preview-card" href="gallery.html">
@@ -74,6 +86,6 @@
       </div>
     </section>
   </main>
-  <footer id="footer" data-note="CARVE DREAM · 1.0.4"></footer>
+  <footer id="footer" data-note="CARVE DREAM · 1.0.5"></footer>
 </body>
 </html>

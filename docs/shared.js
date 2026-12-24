@@ -30,7 +30,7 @@ const $ = id => document.getElementById(id);
 const nav = [['index','city','萤州市'], ['sports','flag','琢梦系列赛事'], ['study','book','学习资料'], ['games','game','小游戏']];
 const brand = '<a class="brand" href="index.html"><img src="assets/server-logo.png" width="44" height="44" alt=""><img class="wordmark" src="assets/carve-dream.svg" alt="CARVE DREAM" width="196" height="30"></a>';
 const repo = 'https://github.com/thegravity2006-ctrl/CARVE-DREAM';
-const chapters=[['notices','重要公示'],['team','团队组织架构'],['history','服务器沿革'],['planning','城市规划'],['messages','玩家留言']];
+const chapters=[['news','萤州日报'],['notices','重要公示'],['team','团队组织架构'],['history','服务器沿革'],['planning','城市规划'],['messages','玩家留言']];
 const home=document.body.dataset.page==='index';
 const sectionLink=id=>id+'.html';
 if(home&&location.hash){

@@ -21,7 +21,7 @@ test('站内页面引用、本地脚本语法与统一站名',()=>{
 });
 test('主页为独立页面的预览，赛事与城景分开',()=>{
   const home=read('index.html'),nav=read('shared.js');
-  for(const page of ['notices','team','history','planning','messages','sports','gallery','film','study','games']){
+  for(const page of ['news','notices','team','history','planning','messages','sports','gallery','film','study','games']){
     assert.ok(home.includes('href="'+page+'.html"'),page);
   }
   assert.doesNotMatch(home,/id="(?:bulletins|podium|feed|notice-reader|entries)"/);
@@ -80,4 +80,42 @@ test('三届八个项目均可查分，空缺统一显示暂无数据，成绩�
       }
     }
   }
+});
+
+test('萤州日报排在萤州市第一位，首页、下拉菜单和六个独立页面的编号一致',()=>{
+  const pages=['news','notices','team','history','planning','messages'];
+  const labels=['萤州日报','重要公示','团队组织架构','服务器沿革','城市规划','玩家留言'];
+  const nav=read('shared.js').match(/const chapters=(.+);/)[1];
+  const chapters=vm.runInNewContext(nav);
+  const home=read('index.html');
+  assert.deepEqual(Array.from(chapters,p=>p[0]),pages);
+  assert.deepEqual(Array.from(chapters,p=>p[1]),labels);
+  let last=-1;
+  for(const [i,page] of pages.entries()){
+    const pos=home.indexOf('href="'+page+'.html"');
+    assert.ok(pos>last,page+' 首页顺序');
+    const card=home.slice(pos,home.indexOf('</a>',pos));
+    assert.ok(card.includes('>0'+(i+1)+(i?'</small>':' <i>'))&&card.includes(labels[i]),page);
+    const content=read(page+'.html');
+    assert.ok(content.includes('>0'+(i+1)+' <i></i>')&&content.includes(labels[i]+'</h1>'),page);
+    last=pos;
+  }
+  const news=read('news.html');
+  assert.match(news,/role="search"/);
+  assert.match(news,/type="search"/);
+  assert.match(news,/role="status"[^>]*>暂无新闻</);
+  assert.doesNotMatch(news,/(?:notices|guestbook)\.js/);
+});
+
+test('日报搜索支持中英文、全角字符、多关键词及正文，按日期倒序且不更改数据源',()=>{
+  const find=vm.runInNewContext(read('news.js')+'\nfindNews');
+  const items=[{date:'2001-01-01',title:'甲',body:'城中 A1'},{date:'2001-01-03',title:'乙',summary:'摘要',body:'公园'},{date:'2001-01-02',title:'丙',body:'城中 A2'}];
+  assert.deepEqual(find(items,'   ').map(item=>item.title),['乙','丙','甲']);
+  assert.deepEqual(find(items,'城中　ａ１').map(item=>item.title),['甲']);
+  assert.deepEqual(find(items,'乙 公园').map(item=>item.title),['乙']);
+  assert.deepEqual(find(items,'摘要').map(item=>item.title),['乙']);
+  assert.equal(find(items,'不存在').length,0);
+  assert.equal(find([],'').length,0);
+  assert.equal(find([],'测试').length,0);
+  assert.equal(items[0].title,'甲');
 });

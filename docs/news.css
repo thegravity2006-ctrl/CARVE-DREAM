@@ -1,0 +1,71 @@
+.daily-preview,.daily-masthead{display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;background:#0a2732}
+.daily-preview>img,.daily-masthead>img{position:absolute;inset:0 0 0 auto;z-index:-2;width:76%;height:100%;object-fit:cover;object-position:55% 39%;transition:transform .6s ease}
+.daily-preview::before,.daily-masthead::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08242f 25%,#08242fe6 33%,#08242f47 63%,#08242f0f 90%),linear-gradient(0deg,#06191f66,transparent 70%)}
+.daily-copy{min-width:0}
+.daily-kicker{display:flex;align-items:center;gap:13px;font:700 .77rem/1.5 "Segoe UI",Arial,sans-serif;letter-spacing:.18em;color:var(--accent)}
+.daily-kicker i{width:33px;height:2px;background:currentColor}
+.daily-copy h1,.daily-copy h3{font-family:"Songti SC","STSong","SimSun",serif;font-style:normal;font-weight:900;line-height:1.18;letter-spacing:.12em}
+.daily-preview{margin-bottom:38px;justify-content:space-between;padding:clamp(24px,3vw,44px);gap:18px;border-radius:14px;min-height:200px}
+.daily-preview:hover img{transform:scale(1.04)}
+.daily-preview h3{margin:13px 0 9px;font-size:clamp(32px,3.2vw,50px)}
+.daily-preview .daily-copy{width:min(65%,38em)}
+#daily-headline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d8edf1}
+.daily-preview .daily-arrow{width:44px;height:44px;border-radius:50%;justify-content:center;border:1px solid #ffffff72;background:#061b26a6;backdrop-filter:blur(12px)}
+.daily-preview:hover .daily-arrow{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.daily-masthead{min-height:clamp(245px,23vw,370px);border-bottom:1px solid #ffffff1a}
+.daily-masthead>img{object-position:55% 10%}
+.daily-masthead h1{margin:20px 0 0;font-size:clamp(54px,6.3vw,98px);text-shadow:0 3px 18px #030f188c}
+.daily-masthead .daily-kicker{font-size:.86rem}
+.daily-section{padding:clamp(32px,4vw,60px) 0 46px}
+.daily-toolbar{display:flex;align-items:center;justify-content:space-between;gap:22px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.daily-toolbar h2{display:flex;align-items:center;gap:14px;font-size:clamp(22px,2.1vw,31px);letter-spacing:.04em}
+.daily-toolbar h2::before{content:"";display:block;height:1em;width:4px;background:var(--accent);border-radius:2px}
+#news-search{display:flex;align-items:center;width:min(55%,475px);gap:12px;border:1px solid #365460;background:#0c222c;border-radius:10px;padding:5px 5px 5px 16px}
+#news-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #8df5dc16}
+#news-search [data-icon]{color:#a6c7ce}
+#news-query{min-width:0;width:100%;height:40px;background:none;outline:0;border:0;padding:0;line-height:1.4;appearance:none}
+#news-query::placeholder{color:#a3b8c1;opacity:1}
+#news-search button{min-height:42px;padding:0 23px;white-space:nowrap;border-radius:6px;color:#092128;background:var(--accent);font-weight:650}
+#news-search button:hover{background:#bcffed}
+#news-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:clamp(222px,27vh,345px);color:#b3c9cd}
+.newspaper{color:#7dadae;stroke-width:1.8}
+#news-status{font-size:1.06rem;letter-spacing:.06em}
+#news-reset{color:var(--accent);padding:6px 10px;font-size:.92rem}
+#news-reset:hover{text-decoration:underline;text-underline-offset:5px}
+#news-state.has-news{flex-direction:row;justify-content:space-between;min-height:58px}
+.has-news .newspaper{display:none}
+.has-news #news-status{font-size:.9rem;letter-spacing:0}
+#news-list details{border-bottom:1px solid var(--line)}
+#news-list summary{cursor:pointer;display:flex;align-items:center;gap:26px;padding:22px 0;list-style:none}
+#news-list summary::-webkit-details-marker{display:none}
+#news-list time{font:500 .91rem/1.5 "Segoe UI",Arial,sans-serif;color:#a1bec4;white-space:nowrap}
+#news-list strong{overflow-wrap:anywhere;font-size:1.2rem}
+#news-list summary::after{content:"";flex:none;width:8px;height:8px;margin:0 6px 4px auto;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}
+#news-list details[open] summary::after{transform:rotate(225deg)}
+#news-list details[open] strong,#news-list summary:hover strong{color:var(--accent)}
+#news-list p{max-width:50em;white-space:pre-wrap;overflow-wrap:anywhere;line-height:2;color:#d4e4e7;padding-bottom:30px}
+@media(max-width:760px){
+ .daily-preview>img,.daily-masthead>img{width:100%;object-position:59% 44%}
+ .daily-preview::before,.daily-masthead::before{background:linear-gradient(90deg,#052533eb 0%,#05253390 52%,#05253322 100%),linear-gradient(0deg,#07151c69,transparent 80%)}
+ .daily-preview{min-height:178px;margin-bottom:28px;padding:22px;gap:10px}
+ .daily-preview .daily-copy{width:calc(100% - 46px)}
+ .daily-kicker,.daily-masthead .daily-kicker{font-size:.66rem;letter-spacing:.14em;gap:9px}
+ .daily-kicker i{width:23px}
+ .daily-preview .daily-arrow{width:36px;height:36px}
+ #daily-headline{font-size:.91rem}
+ .daily-masthead{min-height:222px}
+ .daily-masthead h1{font-size:clamp(42px,12vw,65px);margin-top:15px}
+ .daily-toolbar{flex-direction:column;align-items:stretch;gap:20px;padding-bottom:20px}
+ #news-search{width:100%;gap:9px;padding-left:12px}
+ #news-search button{padding:0 17px}
+ #news-list summary{display:grid;grid-template-columns:1fr auto;gap:6px 16px}
+ #news-list time{grid-column:1}
+ #news-list strong{grid-column:1;font-size:1.08rem}
+ #news-list summary::after{grid-column:2;grid-row:1/3}
+}
+@media(max-width:350px){
+ .daily-preview{padding:17px}
+ .daily-kicker{font-size:.61rem}
+ #news-search button{padding:0 13px}
+ #news-search [data-icon]{display:none}
+}

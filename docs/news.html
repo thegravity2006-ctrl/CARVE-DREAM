@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081e26">
+  <title>萤州日报 · 萤州市 Yingzhou City&amp;琢光绮梦 Carve Dream</title>
+  <meta name="description" content="查看萤州市新闻与动态，按标题或正文搜索萤州日报。">
+  <link rel="icon" href="assets/server-logo.png">
+  <link rel="stylesheet" href="style.css?v=103">
+  <link rel="stylesheet" href="city.css?v=103">
+  <link rel="stylesheet" href="news.css?v=105">
+  <script defer src="shared.js?v=105"></script>
+  <script defer src="news-data.js?v=105"></script>
+  <script defer src="news.js?v=105"></script>
+</head>
+<body data-page="city" id="top">
+  <header id="site-header"></header>
+  <main id="daily">
+    <section class="daily-masthead" aria-labelledby="daily-title">
+      <img src="assets/cbd.jpg" alt="" fetchpriority="high">
+      <div class="wrap daily-copy">
+        <p class="daily-kicker">01 <i></i> YINGZHOU DAILY</p>
+        <h1 id="daily-title">萤州日报</h1>
+      </div>
+    </section>
+    <section class="wrap daily-section" aria-labelledby="news-heading">
+      <div class="daily-toolbar">
+        <h2 id="news-heading">最新新闻</h2>
+        <form id="news-search" role="search" aria-label="萤州日报">
+          <span data-icon="search"></span>
+          <input type="search" id="news-query" aria-label="搜索新闻标题或正文" placeholder="搜索新闻标题或正文" enterkeyhint="search" autocomplete="off" maxlength="120" aria-controls="news-list">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
+      <div id="news-state">
+        <svg class="newspaper" width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M14 47V10h38v36a5 5 0 0 1-5 5H10a4 4 0 0 0 4-4ZM10 51a5 5 0 0 1-5-5V21h9"/>
+          <path d="M21 18h24M21 26h10v9H21zM37 26h8m-8 8h8M21 43h24"/>
+        </svg>
+        <p id="news-status" role="status" aria-live="polite">暂无新闻</p>
+        <button id="news-reset" type="button" hidden>清空搜索</button>
+      </div>
+      <div id="news-list"></div>
+    </section>
+  </main>
+  <footer id="footer" data-note="CARVE DREAM · 1.0.5"></footer>
+</body>
+</html>
