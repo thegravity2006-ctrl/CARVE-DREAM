@@ -39,3 +39,45 @@ test('五份公示共十八页，源文件留在本地',()=>{
   assert.deepEqual(files.filter(f=>f.endsWith('.pdf')),['files/tg-english-writing.pdf']);
   assert.doesNotMatch(read('reader.js'),/\.pdf|download=/);
 });
+
+const sports = vm.runInNewContext(read('sports.js')+'\n({ ...sportsModel, renderRankings })');
+test('首页和赛事页同步展示前三届，拾光杯为第二届',()=>{
+  const home=read('index.html'), page=read('sports.html');
+  assert.match(home,/CARVE DREAM GAMES\s*\/\s*03.*第三届服运会即将举办/);
+  assert.doesNotMatch(home+page+read('sports.js'),/第四届|GAMES\s*(?:<i><\/i>|\/)\s*04/);
+  const cards=[...page.matchAll(/<h3>(第.届服运会)<\/h3><p>(.*?)<\/p>/g)].map(m=>m.slice(1));
+  assert.deepEqual(cards,[['第一届服运会','新春贺岁杯'],['第二届服运会','拾光杯'],['第三届服运会','即将举办']]);
+  assert.match(page,/第二届 · 拾光杯颁奖合影/);
+  assert.deepEqual([...page.matchAll(/<option value="(\d)"[^>]*>([^<]+)/g)].map(m=>m.slice(1)),
+    [['3','第三届 · 即将举办'],['2','第二届 · 拾光杯'],['1','第一届 · 新春贺岁杯']]);
+  assert.match(read('sports.css'),/\.event-hero h1\{[^}]*font-style:normal/);
+  assert.doesNotMatch(read('sports.css'),/italic|skew\(/);
+});
+
+test('开幕式与闭幕式分列第三届赛程首尾，不计入比赛排名',()=>{
+  assert.deepEqual(Array.from(sports.schedule,item=>item.name),
+    ['开幕式','破块对阵','PVP','PVE','跑酷','冰船滑行','闭幕式']);
+  const names=Array.from(sports.projects,item=>item.name);
+  assert.deepEqual(names,['破块对阵','PVP','PVE','跑酷','冰船滑行','汽车拉力赛','摄影大赛','躲猫猫大赛']);
+  assert.equal(new Set(sports.projects.map(item=>item.id)).size,8);
+});
+
+test('三届八个项目均可查分，空缺统一显示暂无数据，成绩不会跨届串用',()=>{
+  for(const edition of ['1','2','3']){
+    const all=sports.renderRankings(edition,'all','全部项目');
+    assert.equal((all.match(/scope="row"/g)||[]).length,8);
+    assert.equal((all.match(/暂无数据/g)||[]).length,edition==='2'?7:8);
+    for(const {id,name} of sports.projects){
+      const html=sports.renderRankings(edition,id,'项目排名');
+      assert.equal((html.match(/scope="row"/g)||[]).length,1);
+      assert.ok(html.includes('scope="row">'+name+'</th>'));
+      if(edition==='2'&&id==='rally'){
+        assert.match(html,/冠军">Meng_Xia.*亚军">htz_han.*季军">HongSha__/);
+        assert.doesNotMatch(html,/暂无数据/);
+      }else{
+        assert.match(html,/>暂无数据<\/td>/);
+        assert.doesNotMatch(html,/Meng_Xia|htz_han|HongSha__|待补充/);
+      }
+    }
+  }
+});

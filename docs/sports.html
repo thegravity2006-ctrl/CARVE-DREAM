@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#081e26">
   <title>琢梦系列赛事 · 萤州市 Yingzhou City&amp;琢光绮梦 Carve Dream</title>
-  <meta name="description" content="第四届服运会即将举办。查看琢梦系列赛事的赛程、项目、比赛排名与往届回顾。">
+  <meta name="description" content="第三届服运会即将举办。查看琢梦系列赛事的赛程、项目、比赛排名与往届回顾。">
   <link rel="icon" href="assets/server-logo.png">
   <link rel="stylesheet" href="style.css?v=103">
   <script defer src="shared.js?v=103"></script>
   <link rel="stylesheet" href="city.css?v=103">
   <script defer src="city.js?v=103"></script>
-  <link rel="stylesheet" href="sports.css?v=103">
-  <script defer src="sports.js?v=103"></script>
+  <link rel="stylesheet" href="sports.css?v=104">
+  <script defer src="sports.js?v=104"></script>
 </head>
 <body data-page="sports" id="top">
   <header id="site-header"></header>
   <main>
     <section class="event-hero">
       <div class="wrap">
-        <p class="competition-kicker">CARVE DREAM GAMES <i></i> 04</p>
+        <p class="competition-kicker">CARVE DREAM GAMES <i></i> 03</p>
         <h1>琢梦系列赛事</h1>
-        <p class="next-edition">第四届服运会 <strong>即将举办</strong></p>
+        <p class="next-edition">第三届服运会 <strong>即将举办</strong></p>
         <div class="row"><a href="#schedule" class="btn primary">查看赛程 <span data-icon="down"></span></a><a href="#rankings" class="btn ghost">比赛排名</a></div>
       </div>
       <svg class="track" viewBox="0 0 800 280" aria-hidden="true">
@@ -37,8 +37,8 @@
     </section>
     <div class="meet-nav"><div class="wrap"><a href="#schedule">赛程</a><a href="#events">赛事介绍</a><a href="#rankings">比赛排名</a><a href="#editions">历届服运会</a><a href="#memories">赛事影像</a></div></div>
     <section class="wrap meet" id="schedule">
-      <div class="meet-head"><div><p>04　/　SCHEDULE</p><h2>第四届赛程</h2></div><span>时间待公布</span></div>
-      <p class="intro">第四届服运会即将举办。正式项目、比赛时间和参赛方式将在确定后公布。</p>
+      <div class="meet-head"><div><p>03　/　SCHEDULE</p><h2>第三届赛程</h2></div><span>时间待公布</span></div>
+      <p class="intro">从开幕式到闭幕式，第三届服运会暂列五个比赛项目。具体时间和参赛方式将另行公布。</p>
       <div class="schedule-list" id="schedule-list"></div>
     </section>
     <section class="wrap meet" id="events">
@@ -48,21 +48,41 @@
     </section>
     <section class="wrap meet" id="rankings">
       <div class="meet-head"><div><p>RESULTS</p><h2>比赛排名</h2></div>
-        <label>选择届次 <select id="rank-edition"><option value="4">第四届</option><option value="3" selected>第三届</option><option value="2">第二届</option><option value="1">第一届</option></select></label>
+        <div class="rank-filters">
+          <label for="rank-edition">选择届次
+            <select id="rank-edition" aria-controls="result">
+              <option value="3">第三届 · 即将举办</option>
+              <option value="2" selected>第二届 · 拾光杯</option>
+              <option value="1">第一届 · 新春贺岁杯</option>
+            </select>
+          </label>
+          <label for="rank-event">选择项目
+            <select id="rank-event" aria-controls="result"><option value="all">全部项目</option></select>
+          </label>
+        </div>
       </div>
-      <div id="result" aria-live="polite"></div>
+      <div id="result" aria-live="polite" aria-atomic="true"></div>
+      <p class="rank-note">排名按项目收录，实际比赛项目以各届赛程为准。</p>
     </section>
     <section class="wrap meet" id="editions">
       <div class="meet-head"><div><p>THE GAMES</p><h2>历届服运会</h2></div></div>
       <div class="editions-list">
-        <article><b>01</b><h3>第一届服运会</h3><p>躲猫猫大赛</p><button data-edition="1">查看排名 ↗</button></article>
-        <article><b>02</b><h3>第二届服运会</h3><p>新春贺岁杯系列赛事</p><button data-edition="2">查看排名 ↗</button></article>
-        <article><b>03</b><h3>第三届服运会</h3><p>拾光杯系列赛事</p><a href="#memories">回看颁奖 ↗</a></article>
-        <article><b>04</b><h3>第四届服运会</h3><p>即将举办</p><a href="#schedule">查看赛程 ↗</a></article>
+        <article>
+          <b aria-hidden="true">01</b><h3>第一届服运会</h3><p>新春贺岁杯</p>
+          <div class="edition-links"><button data-edition="1" aria-label="查看第一届新春贺岁杯排名">查看排名 ↗</button></div>
+        </article>
+        <article>
+          <b aria-hidden="true">02</b><h3>第二届服运会</h3><p>拾光杯</p>
+          <div class="edition-links"><button data-edition="2" aria-label="查看第二届拾光杯排名">查看排名 ↗</button><a href="#memories">回看颁奖 ↗</a></div>
+        </article>
+        <article>
+          <b aria-hidden="true">03</b><h3>第三届服运会</h3><p>即将举办</p>
+          <div class="edition-links"><a href="#schedule">查看赛程 ↗</a><button data-edition="3" aria-label="查看第三届服运会排名">查看排名 ↗</button></div>
+        </article>
       </div>
     </section>
     <section class="wrap meet" id="memories">
-      <div class="meet-head"><div><p>GALLERY　/　03</p><h2>拾光杯颁奖合影</h2></div><time datetime="2024-10-05">2024.10.05</time></div>
+      <div class="meet-head"><div><p>GALLERY　/　02</p><h2>第二届 · 拾光杯颁奖合影</h2></div><time datetime="2024-10-05">2024.10.05</time></div>
       <p class="intro">乌托邦服务器的灯笼长街上，拉力赛、摄影大赛和躲猫猫的选手在领奖台上合影。</p>
       <div class="city-grid" id="podium"></div>
     </section>
@@ -81,6 +101,6 @@
       </div>
     </dialog>
   </main>
-  <footer id="footer" data-note="CARVE DREAM · 1.0.3"></footer>
+  <footer id="footer" data-note="CARVE DREAM · 1.0.4"></footer>
 </body>
 </html>
