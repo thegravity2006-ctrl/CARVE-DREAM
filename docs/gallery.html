@@ -5,20 +5,29 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#081e26">
   <title>城市图集 · 萤州市 Yingzhou City&amp;琢光绮梦 Carve Dream</title>
-  <meta name="description" content="琢光绮梦团队出品 · 萤州市 · 城市图集">
+  <meta name="description" content="分区浏览中央商务区、萤州市政务中心、萤州国际会议中心与城市中央公园的 22 张图片。">
   <link rel="icon" href="assets/server-logo.png">
   <link rel="stylesheet" href="style.css?v=103">
   <script defer src="shared.js?v=105"></script>
-  <link rel="stylesheet" href="city.css?v=103">
-  <script defer src="city.js?v=103"></script>
+  <link rel="stylesheet" href="city.css?v=106">
+  <script defer src="city.js?v=106"></script>
 </head>
 <body data-page="city" id="top">
   <header id="site-header"></header>
   <main>
     <section class="wrap chapter" id="gallery-page">
-      <div class="chapter-title"><p>YINGZHOU <i></i> GALLERY</p><h1>城市图集</h1></div>
-      <button class="btn primary" id="gallery"><span data-icon="play"></span>播放图集</button>
-      <div class="city-grid" id="places"></div>
+      <div class="gallery-heading">
+        <div class="chapter-title">
+          <p id="gallery-tag">YINGZHOU <i></i> GALLERY</p>
+          <a id="gallery-home" href="#regions" hidden><span data-icon="left"></span>返回城市图集</a>
+          <h1 id="gallery-title" tabindex="-1">城市图集</h1>
+        </div>
+        <div class="gallery-actions">
+          <span id="gallery-count" aria-live="polite"></span>
+          <button class="btn primary" id="gallery"><span data-icon="play"></span><span id="gallery-play-label">播放图集</span></button>
+        </div>
+      </div>
+      <div class="city-grid" id="places" aria-labelledby="gallery-title"></div>
     </section>
 
     <dialog id="lightbox" aria-labelledby="scene-name">
@@ -32,6 +41,6 @@
       </div>
     </dialog>
   </main>
-  <footer id="footer" data-note="CARVE DREAM · 1.0.5"></footer>
+  <footer id="footer" data-note="CARVE DREAM · 1.0.6"></footer>
 </body>
 </html>

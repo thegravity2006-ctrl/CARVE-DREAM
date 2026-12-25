@@ -119,3 +119,61 @@ test('日报搜索支持中英文、全角字符、多关键词及正文，按�
   assert.equal(find([],'测试').length,0);
   assert.equal(items[0].title,'甲');
 });
+
+const catalog = vm.runInNewContext(read('city.js')+'\ncityCatalog');
+const sceneIds = items => Array.from(items, item=>item.id);
+test('城市图集的四个区域共 22 幅图，归属唯一，保留规划和摄影分组',()=>{
+  const expected=[
+    ['中央商务区',['cbd','sunset','aurora','gate','canal','tower','windows']],
+    ['萤州市政务中心',['venue','galaxy','cdr','letters']],
+    ['萤州国际会议中心',Array.from({length:10},(_,i)=>'conference-'+String(i+1).padStart(2,'0'))],
+    ['城市中央公园',['hall']]
+  ];
+  assert.deepEqual(Array.from(catalog.albums, a=>[a.name,sceneIds(a.items)]),expected);
+  assert.equal(new Set(sceneIds(catalog.all)).size,22);
+  for(const album of catalog.albums){
+    assert.ok(sceneIds(album.items).includes(album.cover));
+    for(const item of album.items){
+      assert.ok(files.includes('assets/'+item.id+'.jpg'));
+      assert.ok(catalog.appearance(item).credit.includes(album.name));
+    }
+  }
+  assert.equal(catalog.planning.length,9);
+  assert.equal(catalog.awards.length,3);
+  assert.equal(catalog.photos.length,6);
+  for(const group of [catalog.photos,catalog.awards]){
+    assert.ok(group.every(item=>!catalog.all.includes(item)));
+  }
+  assert.ok(catalog.photos.every(item=>!catalog.appearance(item).style));
+  assert.ok(catalog.albums.find(a=>a.slug==='conference').items.every(item=>!catalog.appearance(item).style));
+});
+test('首页保留原三景并加入两张会议中心图片，封面与初始计数一致',()=>{
+  const home=read('index.html');
+  const ids=sceneIds(catalog.covers);
+  assert.equal(ids.length,5);
+  assert.equal(new Set(ids).size,5);
+  assert.ok(['cbd','sunset','aurora'].every(id=>ids.includes(id)));
+  assert.equal(ids.filter(id=>id.startsWith('conference-')).length,2);
+  assert.ok(home.includes('id="sky" alt="'+catalog.covers[0].name+'" src="assets/'+ids[0]+'.jpg"'));
+  assert.match(home,/id="slide-no">01 \/ 05</);
+  assert.doesNotMatch(home,/十二幅城市风光/);
+});
+test('日报竣工报道的四张配图可直接进入场馆图集，图注与正文均能搜索',()=>{
+  const entries=vm.runInNewContext(read('news-data.js')+'\ndailyNews');
+  const articles=entries.filter(a=>a.date==='2026-12-24'&&a.title==='萤州国际会议中心正式竣工');
+  assert.equal(articles.length,1);
+  const item=articles[0];
+  assert.match(item.body,/宣传片.*剪辑/);
+  const album=catalog.albums.find(a=>a.slug===item.album);
+  assert.equal(album.name,item.albumTitle);
+  const photos=item.sections.flatMap(s=>s.images);
+  assert.equal(new Set(photos.map(p=>p.scene)).size,4);
+  for(const img of photos){
+    assert.ok(img.alt && img.caption);
+    assert.ok(album.items.some(s=>s.id===img.scene&&s.name===img.caption));
+  }
+  const find=vm.runInNewContext(read('news.js')+'\nfindNews');
+  for(const key of ['会议中心 剪辑','穹顶','冬夜灯火','中轴','入口','2026-12-24']){
+    assert.ok(find(entries,key).includes(item),key);
+  }
+});
